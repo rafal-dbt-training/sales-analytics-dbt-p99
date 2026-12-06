@@ -15,4 +15,4 @@
 
 ## One Risk Worth Reviewing
 
-A change to the customer join in fct_order could incorrectly include order 1006; review the join and the valid-order ID assertion.“
+A change to the customer join in models/marts/fct_order.sql could incorrectly include order 1006; review the join and tests/assert_sales_valid_order_ids.sql.
