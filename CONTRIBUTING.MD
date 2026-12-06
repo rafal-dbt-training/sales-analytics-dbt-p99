@@ -15,4 +15,4 @@
 
 ## One Risk Worth Reviewing
 
-TODO: Write one sentence naming a concrete SQL or business KPI regression risk and the model or test where a reviewer should check it.
+A change to the customer join in fct_order could incorrectly include order 1006; review the join and the valid-order ID assertion.“
