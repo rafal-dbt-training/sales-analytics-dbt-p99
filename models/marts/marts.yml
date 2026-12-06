@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: dim_customer
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: fct_order
+    description: |
+      Validated order fact containing one row per eligible order.
+      Joins staged orders to the known customer dimension and
+      includes only completed orders with non-negative amounts.
+      Supplies the order-level basis for revenue reporting.
+
+      {{ doc('sales_business_rules') }}      
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: "ref('dim_customer')"
+                field: customer_id
+
+      - name: region
+        description: >
+          Uppercase reporting region inherited from the matched
+          customer in dim_customer.
+
+      - name: order_amount
+        data_tests:
+          - non_negative
+
+  - name: mart_revenue_by_region
+    description: |
+      Regional revenue mart containing one row per customer
+      reporting region. Aggregates validated order counts and
+      revenue directly from fct_order without another customer join.
+      Supplies regional sales reporting.
+
+      {{ doc('sales_business_rules') }}
+
+    columns:
+      - name: region
+        data_tests:
+          - not_null
+          - unique
+
+      - name: total_revenue
+        description: >
+          Sum of order_amount for validated orders in the region,
+          represented as NUMBER(18,2).      
+        data_tests:
+          - non_negative
