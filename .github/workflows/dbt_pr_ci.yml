@@ -78,7 +78,7 @@ jobs:
           cli-version: "3.28.0"
           use-oidc: true
 
-      - name: Verify named release gate
+      - name: Verify five-test release gate
         run: |
           set -euo pipefail
           bash ci/verify_release_gate.sh \
