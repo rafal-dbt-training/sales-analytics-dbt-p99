@@ -88,7 +88,7 @@ jobs:
           cli-version: "3.28.0"
           use-oidc: true
 
-      - name: Verify four-test release gate
+      - name: Verify five-test release gate
         run: |
           bash ci/verify_release_gate.sh TRAINING_DB.PROD_${PARTICIPANT_ID}.SALES_ANALYTICS prod
 
