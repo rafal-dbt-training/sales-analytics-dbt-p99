@@ -56,13 +56,6 @@ jobs:
           set -euo pipefail
           snow connection test -x
 
-      - name: M8 temporary CI-to-PROD denial proof
-        shell: bash
-        run: |
-          set -euo pipefail
-          snow sql -x -q "SELECT CURRENT_USER() AS PROBE_USER, CURRENT_ROLE() AS PROBE_ROLE"
-          snow sql -x -q "CREATE TABLE TRAINING_DB.PROD_${PARTICIPANT_ID}.M8_CI_DENY_${GITHUB_RUN_ID} (PROBE NUMBER)"
-
       - name: Deploy CI dbt project
         run: |
           set -euo pipefail
