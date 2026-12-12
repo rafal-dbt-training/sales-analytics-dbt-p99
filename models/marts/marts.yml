@@ -59,3 +59,26 @@ models:
           represented as NUMBER(18,2).      
         data_tests:
           - non_negative
+
+  - name: mart_monthly_revenue_by_region
+    description: >
+      Monthly revenue for regional reporting, one row per (order_month, region).
+      fct_order supplies COMPLETE orders with a matching customer and a non-negative amount.
+    columns:
+      - name: order_month
+        description: First calendar day of the order month, derived from order_date.
+        data_tests:
+          - not_null
+      - name: region
+        description: Customer region carried by fct_order.
+        data_tests:
+          - not_null
+      - name: order_count
+        description: Number of valid orders in the month and region.
+        data_tests:
+          - not_null
+      - name: total_revenue
+        description: Sum of valid order amounts in the month and region, expressed as NUMBER(18,2).
+        data_tests:
+          - not_null
+          - non_negative
