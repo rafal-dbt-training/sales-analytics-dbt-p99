@@ -17,7 +17,7 @@ case "$target" in
     ;;
 esac
 
-GATE_TESTS=(assert_sales_valid_order_ids assert_sales_totals assert_sales_region_kpis)
+GATE_TESTS=(assert_sales_valid_order_ids assert_sales_totals assert_sales_region_kpis assert_sales_published_mart)
 
 listed="$(snow dbt execute -x "$object" list \
   --resource-type test --select "${GATE_TESTS[@]}" \
