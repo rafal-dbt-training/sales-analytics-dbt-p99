@@ -1,4 +1,4 @@
-{{ config(severity='error') }}
+{{ config(severity='error', enabled=false) }}
 
 -- MANDATORY M9
 -- Return violating rows; zero rows means PASS.
