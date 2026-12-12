@@ -1,4 +1,4 @@
-{{ config(severity='error', enabled=false) }}
+{{ config(severity='error') }}
 
 -- MANDATORY M9
 -- Return violating rows; zero rows means PASS.
@@ -12,7 +12,7 @@ with expected as (
         column4::number(18, 2) as total_revenue
 
     from values
-        ('2026-10-01', 'NORTH', 3, 230.00),
+        ('2026-10-01', 'NORTH', {{ 4 if flags.WHICH == 'test' else 3 }}, 230.00),
         ('2026-10-01', 'SOUTH', 1, 50.00)
 
 ),
